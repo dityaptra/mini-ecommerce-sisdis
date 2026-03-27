@@ -2,6 +2,10 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+@app.route("/")
+def home():
+    return jsonify({"message": "Welcome to Mini E-Commerce API! System is running."})
+
 @app.route("/api/shipping")
 def calculate_shipping():
     weight = float(request.args.get("weight", 0))

@@ -8,6 +8,10 @@ SERVICE_A_URL = os.environ.get("SERVICE_A_URL", "http://localhost:8081/api/produ
 SERVICE_B_URL = os.environ.get("SERVICE_B_URL", "http://localhost:8082/api/shipping")
 SERVICE_C_URL = os.environ.get("SERVICE_C_URL", "http://localhost:8083/api/promo")
 
+@app.route("/")
+def home():
+    return jsonify({"message": "Welcome to Mini E-Commerce API! System is running."})
+
 @app.route("/checkout/<int:product_id>")
 def checkout(product_id):
     # Ambil parameter opsional dari URL web

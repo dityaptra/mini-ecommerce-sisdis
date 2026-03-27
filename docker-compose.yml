@@ -35,6 +35,10 @@ services:
       dockerfile: service-c/Dockerfile
     ports:
       - "8083:80"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
 
   web:
     build:

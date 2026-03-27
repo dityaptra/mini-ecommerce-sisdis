@@ -12,6 +12,10 @@ def get_db_connection():
         database="ecommerce"
     )
 
+@app.route("/")
+def home():
+    return jsonify({"message": "Welcome to Mini E-Commerce API! System is running."})
+
 @app.route("/api/products/<int:id>")
 def get_product(id):
     conn = get_db_connection()
