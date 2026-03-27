@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecommerce
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  service-a:
+    build: 
+      context: .
+      dockerfile: service-a/Dockerfile
+    ports:
+      - "8081:80"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+
+  service-b:
+    build:
+      context: .
+      dockerfile: service-b/Dockerfile
+    ports:
+      - "8082:80"
+
+  service-c:
+    build:
+      context: .
+      dockerfile: service-c/Dockerfile
+    ports:
+      - "8083:80"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      - SERVICE_A_URL=http://service-a/api/products
+      - SERVICE_B_URL=http://service-b/api/shipping
+      - SERVICE_C_URL=http://service-c/api/promo
+    depends_on:
+      - service-a
+      - service-b
+      - service-c
